@@ -58,10 +58,12 @@ export const Navbar = () => {
             alt={'Logo'}
             width={50}
             height={50}
-            title="Home"
+            title="BDD Book - Home"
           />
         </Link>
-        <UserProfile />
+        <Flex gap={4} alignItems={'center'}>
+          <UserProfile />
+        </Flex>
       </Container>
     </Flex>
   );

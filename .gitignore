@@ -18,6 +18,8 @@
 **/.turbo
 **/dist
 dist
+.turbo
+.next
 
 
 # misc

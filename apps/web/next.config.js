@@ -8,6 +8,8 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  // Transpile the BDD editor package
+  transpilePackages: ['@bdd-book/bdd-editor'],
 };
 
 export default nextConfig;

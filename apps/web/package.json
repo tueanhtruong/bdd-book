@@ -1,5 +1,5 @@
 {
-  "name": "@planning-poker/web",
+  "name": "@bdd-book/web",
   "version": "0.0.1",
   "private": true,
   "type": "module",
@@ -13,7 +13,7 @@
   "dependencies": {
     "@chakra-ui/react": "^3.16.1",
     "@emotion/react": "^11.14.0",
-    "@planning-poker/devtools": "workspace:*",
+    "@bdd-book/bdd-editor": "workspace:*",
     "@tanstack/react-query": "^5.74.4",
     "@tanstack/react-query-devtools": "^5.74.6",
     "classnames": "^2.5.1",
@@ -29,6 +29,7 @@
     "@types/node": "22.15.2",
     "@types/react": "^18.2.79",
     "@types/react-dom": "^18.2.25",
+    "ignore-loader": "^0.1.2",
     "rimraf": "^6.1.2",
     "typescript": "5.8.3"
   }

@@ -1,8 +1,16 @@
 'use client';
 
-import { get, limitToLast, query } from 'firebase/database';
+import {
+  get,
+  limitToLast,
+  off,
+  onValue,
+  query,
+  ref,
+  remove,
+  set,
+} from 'firebase/database';
 import { database } from '../database';
-import { off, onValue, ref, remove, set } from '../trackedDatabase';
 
 export type ParticipantType = {
   vote: string;

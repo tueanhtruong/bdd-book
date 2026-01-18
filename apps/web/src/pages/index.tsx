@@ -1,67 +1,151 @@
-import { Section1, Section2, Section3, Section4 } from '@/components/contents';
-import Head from 'next/head';
+'use client';
 
-const Home = () => {
+import { Config, UserProfile, useUser } from '@/modules';
+import {
+  BDDBookProvider,
+  FileEditorSection,
+  FileExplorer,
+} from '@/modules/BDDBook';
+import { Box, Container, Flex, Heading, Stack, Text } from '@chakra-ui/react';
+import Head from 'next/head';
+import { FiBook } from 'react-icons/fi';
+
+export default function Home() {
+  const { data: user } = useUser();
+  const hasProfile = !!user;
+
   return (
     <>
       <Head>
-        <title>Agile Planning Poker – Scrum Estimation Tool</title>
+        <title>BDD Book – Behavior-Driven Development Test Editor</title>
         <meta
           name="description"
-          content="Estimate user stories efficiently with our free online Planning Poker tool for Agile and Scrum teams. Fast, collaborative, and easy to use."
+          content="Write, edit, and manage BDD test scenarios with our comprehensive Gherkin editor. Templates, syntax highlighting, and auto-completion included."
         />
         <meta
           name="keywords"
-          content="Planning Poker, Scrum, Agile estimation, sprint planning, scrum poker, agile tools, story points"
+          content="BDD, Behavior-Driven Development, Gherkin, test scenarios, Cucumber, testing, test automation, feature files"
         />
-
         <meta
           property="og:title"
-          content="Agile Planning Poker – Scrum Estimation Tool"
+          content="BDD Book – Behavior-Driven Development Test Editor"
         />
         <meta
           property="og:description"
-          content="Collaborative Planning Poker for remote and co-located Agile teams. Make sprint planning easy and transparent."
-        />
-        <meta
-          property="og:url"
-          content="https://planning-poker-delta.vercel.app/"
+          content="Professional BDD editor with templates, syntax highlighting, and Gherkin support. Perfect for writing test scenarios."
         />
         <meta property="og:type" content="website" />
-        <meta
-          property="og:image"
-          content="https://planning-poker-delta.vercel.app/_next/image?url=%2Fstatic%2Flogo.webp&w=48&q=75"
-        />
-        {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Planning Poker Guide – How to Play & Why Teams Choose Us"
+          content="BDD Book – Behavior-Driven Development Test Editor"
         />
         <meta
           name="twitter:description"
-          content="Step-by-step guide to playing Planning Poker in Scrum. See why teams rely on our tool for smart, simple estimation."
+          content="Professional BDD editor with templates, syntax highlighting, and Gherkin support."
         />
-        <meta
-          name="twitter:image"
-          content="https://planning-poker-delta.vercel.app/_next/image?url=%2Fstatic%2Flogo.webp&w=48&q=75"
-        />
-
-        {/* Canonical URL */}
-        <link rel="canonical" href="https://planning-poker-delta.vercel.app/" />
       </Head>
-      <Section1 />
-      <Section2 />
-      <Section3 />
-      <Section4 />
+      <BDDBookProvider>
+        <Container maxW="full" py={8} px={6}>
+          <Stack gap={6}>
+            {/* Header */}
+            <Flex gap={4} alignItems="center" justify={'space-between'}>
+              <Box>
+                <Heading
+                  as="h1"
+                  size="2xl"
+                  mb={2}
+                  display="flex"
+                  alignItems="center"
+                  gap={3}
+                >
+                  <FiBook style={{ fontSize: '1.5em' }} />
+                  BDD Book
+                </Heading>
+                <Text fontSize="lg" color="gray.600">
+                  Your comprehensive Behavior-Driven Development test case
+                  editor
+                </Text>
+              </Box>
+              <Box>
+                <UserProfile />
+              </Box>
+            </Flex>
+
+            {/* Show CTA if user hasn't created profile */}
+            {!hasProfile ? (
+              <Box
+                borderWidth={2}
+                borderColor="blue.200"
+                borderRadius="xl"
+                p={12}
+                textAlign="center"
+                bg="blue.50"
+                boxShadow="lg"
+                w={'fit-content'}
+                mx="auto"
+                my={8}
+              >
+                <Stack gap={4} alignItems="center" maxW="600px" mx="auto">
+                  <Heading size="xl" color="blue.900">
+                    Welcome to BDD Book!
+                  </Heading>
+                  <Text fontSize="lg" color="gray.700">
+                    Get started by creating your profile. Once you're set up,
+                    you'll have access to all the powerful BDD testing features
+                    and templates.
+                  </Text>
+                  <Box mt={4}>
+                    <UserProfile customDisplayText="Create Your Profile to Get Started →" />
+                  </Box>
+                  <Box
+                    mt={6}
+                    pt={6}
+                    borderTopWidth={1}
+                    borderColor="blue.200"
+                    width="full"
+                  >
+                    <Text fontSize="sm" color="gray.600" fontWeight="medium">
+                      What you'll get:
+                    </Text>
+                    <Stack gap={2} mt={3} textAlign="left">
+                      <Text fontSize="sm" color="gray.700">
+                        ✓ Access to BDD templates (API, E2E, Data Tables, and
+                        more)
+                      </Text>
+                      <Text fontSize="sm" color="gray.700">
+                        ✓ Create and manage your own test cases
+                      </Text>
+                      <Text fontSize="sm" color="gray.700">
+                        ✓ Syntax highlighting and auto-completion
+                      </Text>
+                      <Text fontSize="sm" color="gray.700">
+                        ✓ Organize files in folders
+                      </Text>
+                    </Stack>
+                  </Box>
+                </Stack>
+              </Box>
+            ) : undefined}
+
+            {/* Main Content - Only show if user has profile */}
+            {hasProfile ? (
+              <Flex gap={4} alignItems="flex-start">
+                {/* Main Content Area */}
+                <Box flex={1}>
+                  <Stack gap={4}>
+                    <FileEditorSection />
+                  </Stack>
+                </Box>
+
+                {/* Explorer Sidebar (Right Side) */}
+                <FileExplorer />
+              </Flex>
+            ) : undefined}
+          </Stack>
+        </Container>
+        <Config />
+      </BDDBookProvider>
     </>
   );
-};
-
-export async function getStaticProps() {
-  return {
-    props: {},
-  };
 }
-
-export default Home;

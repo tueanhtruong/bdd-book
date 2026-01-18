@@ -1,6 +1,4 @@
 import { AppChakraProvider } from '@/components';
-import { database } from '@/services/Firebase/database';
-import { FirebaseDevTools } from '@planning-poker/devtools';
 import {
   HydrationBoundary,
   QueryClient,
@@ -9,7 +7,7 @@ import {
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import type { AppProps } from 'next/app';
 import { useState } from 'react';
-import './styles.css';
+import '../styles/globals.css';
 
 export default function MyApp({ Component, pageProps }: AppProps) {
   const [queryClient] = useState(() => new QueryClient());
@@ -22,11 +20,6 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         </AppChakraProvider>
       </HydrationBoundary>
       <ReactQueryDevtools />
-      <FirebaseDevTools
-        database={database}
-        position="top-left"
-        defaultOpen={false}
-      />
     </QueryClientProvider>
   );
 }

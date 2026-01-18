@@ -1,10 +1,10 @@
+import { ApplicationConfig, getConfig, upsertConfig } from '@/services';
 import {
   useMutation,
   UseMutationOptions,
   useQuery,
   UseQueryOptions,
 } from '@tanstack/react-query';
-import { ApplicationConfig, getConfig, upsertConfig } from '@/services';
 
 export const useConfig = (
   options?: Partial<UseQueryOptions<unknown, Error, ApplicationConfig>>,
